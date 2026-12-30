@@ -1,0 +1,45 @@
+/*
+ * Base styles only. Colors (--bg, --text) are set from src/theme.js
+ * via applyTheme(). Edit colors there.
+ */
+
+:root {
+  /* One duration for every theme-coupled change — the canvas morph and the
+     UI crossfade run on the same clock, so nothing can drift apart. */
+  --theme-fade: 380ms;
+  --theme-fade-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-fade: 0ms;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background: var(--bg, #fafafa);
+  color: var(--text, #1a1a2e);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--theme-fade) var(--theme-fade-ease),
+    color var(--theme-fade) var(--theme-fade-ease);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+}

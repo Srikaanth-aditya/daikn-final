@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+
+# Secrets — .env.example IS tracked, .env is not
+.env
+**/.env
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Runtime data — rebuilt, never committed
+/backend/chroma_db/
+/backend/chroma_db_fiqa/
+/backend/data/
+/backend/tokens/
+/backend/documents/
+/backend/web/
+/backend/remote_daikn_temp/
+/backend/audit_exports/
+*.db
+*.db-wal
+*.db-shm
+audit_export_*
+
+# Playwright
+/frontend/test-results/
+/frontend/playwright-report/
+/frontend/.playwright/
+
+# Local benchmark output (the tracked copy lives in backend/eval/results/)
+/backend/eval/results/local_*.json
+
+# The central benchmark store — rebuilt by scripts/eval_arms.py
+/backend/chroma_db_central/

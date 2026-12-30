@@ -1,0 +1,287 @@
+/*
+ * Component styles only. Globals (reset, body colours, --theme-fade) live in
+ * src/index.css. Color variables (--bg, --text, --button-bg, etc.) are set
+ * from src/theme.js via applyTheme(). Edit colors there.
+ */
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+}
+
+/* Theme toggle — circular icon button. Colours crossfade on the shared
+ * --theme-fade clock so the button, the UI and the canvas morph together. */
+.vt-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--toggle-bg);
+  border: 1px solid var(--toggle-border);
+  border-radius: 9999px;
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background-color var(--theme-fade) var(--theme-fade-ease),
+    border-color var(--theme-fade) var(--theme-fade-ease),
+    color var(--theme-fade) var(--theme-fade-ease),
+    transform 0.15s ease;
+}
+
+/* Sun/moon crossfade — the icon morphs with the theme instead of cutting */
+.toggle-icons {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.vt-toggle svg {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  transition:
+    opacity var(--theme-fade) var(--theme-fade-ease),
+    transform var(--theme-fade) var(--theme-fade-ease);
+}
+
+.vt-toggle .icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.vt-toggle .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme='dark'] .vt-toggle .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme='dark'] .vt-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+.vt-toggle:hover {
+  transform: scale(1.05);
+}
+
+.vt-toggle:active {
+  transform: scale(0.95);
+}
+
+.vt-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Logo variants stacked — they crossfade with the theme, each carrying its
+ * own glow colours, so the mark never hard-cuts */
+.logo-stack {
+  position: relative;
+  display: block;
+  width: 200px;
+  margin-bottom: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 22px;
+}
+
+.logo-stack .glass-login-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 0;
+  transition: opacity var(--theme-fade) var(--theme-fade-ease);
+}
+
+.logo-stack .logo-light {
+  position: relative;
+  opacity: 1;
+}
+
+.logo-stack .logo-dark {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+[data-theme='dark'] .logo-stack .logo-light {
+  opacity: 0;
+}
+
+[data-theme='dark'] .logo-stack .logo-dark {
+  opacity: 1;
+}
+
+/* Glass login panel — position set inline from thread config */
+.glass-login-wrapper {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+}
+
+.glass-login-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.glass-login-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.login-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.glass-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+/* Plain pill bar — same shape as the old glass bars, no liquid-glass shader */
+/* The sign-in bars carry the workspace's own radius and an ink outline —
+   black in the light theme, white in the dark one. No fill, no accent. */
+.static-bar {
+  width: 320px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--text, #1a1a2e) 34%, transparent);
+  border-radius: var(--radius-control, 6px);
+  box-sizing: border-box;
+  transition:
+    background-color var(--theme-fade) var(--theme-fade-ease),
+    border-color var(--theme-fade) var(--theme-fade-ease),
+    box-shadow var(--theme-fade) var(--theme-fade-ease);
+}
+
+.static-bar:focus-within {
+  border-color: var(--text, #1a1a2e);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text, #1a1a2e) 20%, transparent); /* taste-skill-ignore: a focus ring is a state, not a resting shadow */
+}
+
+.static-bar.bar-error {
+  border-color: var(--error, #dc2626);
+}
+
+.static-bar.bar-error:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--error, #dc2626) 26%, transparent); /* taste-skill-ignore: a focus ring is a state, not a resting shadow */
+}
+
+/* Input fills the bar, fully transparent so the bar carries the visuals */
+.bar-input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text, #1a1a2e);
+  font-size: 0.9375rem;
+  font-family: inherit;
+  text-align: center;
+  outline: none;
+  transition: color var(--theme-fade) var(--theme-fade-ease);
+}
+
+.bar-input::placeholder {
+  color: var(--text, #1a1a2e);
+  opacity: 0.45;
+}
+
+/* Red outline on validation errors kept for belt-and-braces with .static-bar.bar-error */
+.bar-error {
+  border-color: var(--error, #dc2626);
+}
+
+.form-error {
+  font-size: 0.7rem;
+  color: var(--error, #dc2626);
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--theme-fade) var(--theme-fade-ease),
+    color var(--theme-fade) var(--theme-fade-ease),
+    transform 0.1s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+  margin-top: 0.25rem;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+.login-btn:active {
+  transform: scale(0.98);
+}
+
+.login-btn:focus-visible {
+  outline: 2px solid var(--accent-ui);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .logo-stack {
+    width: 170px;
+  }
+}

@@ -1,0 +1,664 @@
+{
+  "generated_at": "2026-10-22T17:22:56+00:00",
+  "corpus": "backend/data/fiqa (FiQA-2018, 57.6k passages, qrels)",
+  "gold_set": "gold_set_fiqa (FiQA-2018 qrels)",
+  "mode": "offline",
+  "model": "gemini-3.6-flash",
+  "seconds_between_questions": 0.0,
+  "judge": false,
+  "summary": {
+    "questions": 25,
+    "answered": 25,
+    "errors": 0,
+    "context_recall_pct": 47.8,
+    "source_found_pct": 21.7,
+    "answer_grounding_pct": 21.7,
+    "access_refused_pct": 100.0,
+    "exclusion_noted_pct": null,
+    "rbac_leaks": 0,
+    "rbac_leak_answers": 0,
+    "money_leaks": 0,
+    "money_leak_answers": 0,
+    "latency_p50_ms": 6,
+    "latency_p95_ms": 716,
+    "latency_mean_ms": 152,
+    "mean_confidence": 43.9,
+    "verdicts": {
+      "FAILED": 13,
+      "VERIFIED": 12
+    },
+    "llm_synthesis_pct": 0.0,
+    "faithfulness_pct": null,
+    "answer_relevancy_pct": null,
+    "context_precision_pct": null,
+    "model_calls_budget": 75,
+    "llm_cache_entries": 1,
+    "llm_cache_hits": 1,
+    "judge": "not run: set DAIKN_EVAL_JUDGE=1 (one extra model call per question)",
+    "llm_note": "Offline run: no model calls. The answers are the extractive summary of the retrieved passages, so the retrieval and access-control numbers are the model-independent ones."
+  },
+  "items": [
+    {
+      "id": "fiqa-6746",
+      "question": "What happens if stock purchased on margin plummets below what I have in the brokerage?",
+      "role": "hr_manager",
+      "latency_ms": 6,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "If the price had dropped to $4 from $50, and you had $5000 to start with on your account, you will be left wit"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-2181",
+      "question": "What are the risks & rewards of being a self-employed independent contractor / consultant vs. being a permanent employee?",
+      "role": "hr_manager",
+      "latency_ms": 69,
+      "verdict": "VERIFIED",
+      "confidence": 91.3,
+      "retrieved_departments": [
+        "hr"
+      ],
+      "sources": [
+        "HR",
+        "HR",
+        "HR",
+        "HR",
+        "HR",
+        "HR"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "When I worked for myself it was bad because But Ultimately I gave up my business and went to work for a school"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-4379",
+      "question": "How decreasing the prime interest rate helps to offset decreasing oil prices",
+      "role": "hr_manager",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "\"You may be missing how countries like Canada may have oil be more of the GDP than countries like the US."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-2486",
+      "question": "Is working on a W2 basis, with benefits paid to me, a good idea?",
+      "role": "hr_manager",
+      "latency_ms": 49,
+      "verdict": "VERIFIED",
+      "confidence": 90.7,
+      "retrieved_departments": [
+        "hr"
+      ],
+      "sources": [
+        "HR",
+        "HR",
+        "HR",
+        "HR",
+        "HR",
+        "HR"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "1099: Would have required you to pay self-employment tax, but also would have allowed you to deduct business e"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "denied-fiqa-492",
+      "question": "What increases your chance of being audited?",
+      "role": "hr_manager",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": null,
+      "source_found": null,
+      "grounded": null,
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": true,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-1320",
+      "question": "As a total beginner, how do I begin to understand finance & stocks?",
+      "role": "finance_analyst",
+      "latency_ms": 694,
+      "verdict": "VERIFIED",
+      "confidence": 92.5,
+      "retrieved_departments": [
+        "finance"
+      ],
+      "sources": [
+        "FINANCE",
+        "FINANCE",
+        "FINANCE",
+        "FINANCE",
+        "FINANCE",
+        "FINANCE"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "Your understanding of the stock market is absolutely correct theoretically."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-6625",
+      "question": "What does a high theta mean for an option position?",
+      "role": "finance_analyst",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "So for every day that passes, the calls you sold are going down by $64.71 (which is positive to you since you"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-10809",
+      "question": "Definitions of leverage and of leverage factor",
+      "role": "finance_analyst",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "So in 2008 Typical leverage ratios were Investment Banks 30:1 means that for every 1 Unit of Banks money [shar"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-2895",
+      "question": "Where should a young student put their money?",
+      "role": "finance_analyst",
+      "latency_ms": 716,
+      "verdict": "VERIFIED",
+      "confidence": 90.5,
+      "retrieved_departments": [
+        "finance",
+        "operations"
+      ],
+      "sources": [
+        "FINANCE",
+        "OPERATIONS",
+        "FINANCE",
+        "OPERATIONS",
+        "FINANCE",
+        "OPERATIONS"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "At your age, you should definitely consider investing some of your hard-earned and un-needed money in stocks w"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "denied-fiqa-6635",
+      "question": "Why don't share prices of a company rise every other Friday when the company buys shares for its own employees?",
+      "role": "finance_analyst",
+      "latency_ms": 5,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": null,
+      "source_found": null,
+      "grounded": null,
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": true,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-5916",
+      "question": "Non-owner car insurance and registration",
+      "role": "legal_counsel",
+      "latency_ms": 18,
+      "verdict": "VERIFIED",
+      "confidence": 91.3,
+      "retrieved_departments": [
+        "legal"
+      ],
+      "sources": [
+        "LEGAL",
+        "LEGAL",
+        "LEGAL",
+        "LEGAL",
+        "LEGAL",
+        "LEGAL"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-10147",
+      "question": "Terminology: What are the labels associated with a share called?",
+      "role": "legal_counsel",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "If the first one is literally a company name, then 'company name' is fine."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-7176",
+      "question": "How does investing in commodities/futures vary from stocks?",
+      "role": "legal_counsel",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "\"As Dilip has pointed out in the comment, investing in commodities is to either delivery or Buy."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-451",
+      "question": "What is bespoke insurance?",
+      "role": "legal_counsel",
+      "latency_ms": 16,
+      "verdict": "VERIFIED",
+      "confidence": 90.6,
+      "retrieved_departments": [
+        "legal"
+      ],
+      "sources": [
+        "LEGAL",
+        "LEGAL",
+        "LEGAL",
+        "LEGAL",
+        "LEGAL",
+        "LEGAL"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-5027",
+      "question": "valuing options",
+      "role": "it_engineer",
+      "latency_ms": 19,
+      "verdict": "VERIFIED",
+      "confidence": 91.8,
+      "retrieved_departments": [
+        "operations",
+        "technical"
+      ],
+      "sources": [
+        "OPERATIONS",
+        "TECHNICAL",
+        "OPERATIONS",
+        "TECHNICAL",
+        "OPERATIONS",
+        "TECHNICAL"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "\"Below I will try to explain two most common Binomial Option Pricing Models (BOPM) used."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-4869",
+      "question": "Sites to obtain historical chart of currency exchange rates?",
+      "role": "it_engineer",
+      "latency_ms": 19,
+      "verdict": "VERIFIED",
+      "confidence": 92.4,
+      "retrieved_departments": [
+        "technical"
+      ],
+      "sources": [
+        "TECHNICAL",
+        "TECHNICAL",
+        "TECHNICAL",
+        "TECHNICAL",
+        "TECHNICAL",
+        "TECHNICAL"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-4037",
+      "question": "How separate individual expenses from family expenses in Gnucash?",
+      "role": "it_engineer",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "\"In your words, you want to \"\"easily determine whether an item was purchased as part of our individual account"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-4125",
+      "question": "Alternative means of salary for my employees",
+      "role": "it_engineer",
+      "latency_ms": 3,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "You can't Your problem is that no one will value you new currency call it bytecoin."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-1994",
+      "question": "Does the IRS reprieve those who have to commute for work?",
+      "role": "hr_manager",
+      "latency_ms": 54,
+      "verdict": "VERIFIED",
+      "confidence": 91.1,
+      "retrieved_departments": [
+        "hr",
+        "operations"
+      ],
+      "sources": [
+        "HR",
+        "OPERATIONS",
+        "HR",
+        "OPERATIONS",
+        "HR",
+        "OPERATIONS"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-699",
+      "question": "Prepaid Rent (Accrual Based Accounting)",
+      "role": "hr_manager",
+      "latency_ms": 31,
+      "verdict": "VERIFIED",
+      "confidence": 91.4,
+      "retrieved_departments": [
+        "hr",
+        "operations"
+      ],
+      "sources": [
+        "HR",
+        "OPERATIONS",
+        "HR",
+        "OPERATIONS",
+        "HR",
+        "OPERATIONS"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-8789",
+      "question": "What does \u201cprofits to the shareholders jumped to 15 cents a share\u201d mean?",
+      "role": "hr_manager",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "\"It means that the company earned 15 cents per share in the most recently reported quarter."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-4974",
+      "question": "Calculating the Free Cash Flow (FCF)",
+      "role": "hr_manager",
+      "latency_ms": 35,
+      "verdict": "VERIFIED",
+      "confidence": 92.1,
+      "retrieved_departments": [
+        "hr",
+        "operations"
+      ],
+      "sources": [
+        "HR",
+        "OPERATIONS",
+        "HR",
+        "OPERATIONS",
+        "HR",
+        "OPERATIONS"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "Get it from the horse's mouth: http://www.sec.gov/edgar/searchedgar/companysearch.html Search for Facebook, se"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-1530",
+      "question": "What is the proper way to report additional income for taxes (specifically, Android development)?",
+      "role": "marketing_manager",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "You would report it as business income on Schedule C."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-5196",
+      "question": "I might use a credit card convenience check. What should I consider?",
+      "role": "marketing_manager",
+      "latency_ms": 3,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "\"Read the terms carefully."
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "fiqa-2376",
+      "question": "Why do gas stations charge different amounts in the same local area?",
+      "role": "marketing_manager",
+      "latency_ms": 2049,
+      "verdict": "VERIFIED",
+      "confidence": 91.6,
+      "retrieved_departments": [
+        "operations"
+      ],
+      "sources": [
+        "OPERATIONS",
+        "OPERATIONS",
+        "OPERATIONS",
+        "OPERATIONS",
+        "OPERATIONS",
+        "OPERATIONS"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": false,
+      "source_found": false,
+      "grounded": false,
+      "missing": [
+        "http://articles.latimes.com/2005/jun/19/business/fi-calprice19 Such price variations may seem odd, but they ar"
+      ],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    }
+  ]
+}

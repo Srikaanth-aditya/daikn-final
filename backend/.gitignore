@@ -1,0 +1,38 @@
+# Environment variables (contains API keys - NEVER push this)
+.env
+
+# ChromaDB vector store (local DB, can be rebuilt)
+chroma_db/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Test/scratch output files
+gemini_test_result.txt
+pipeline_result.txt
+
+# SQLite Security & Audit Database
+daikn_security.db*
+audit_export_*
+audit_exports/
+
+# IDE files
+.vscode/
+.idea/
+
+# Generated sample documents
+documents/
+
+# The static UI mount creates this when no frontend build is present
+web/
+
+# Remote node deployment bundles
+remote_daikn_temp/

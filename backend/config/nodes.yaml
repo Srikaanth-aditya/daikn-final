@@ -1,0 +1,91 @@
+# Distributed DAIKN Node Configuration
+# One entry per department laptop on the LAN
+# Auth tokens should be set via environment variables or .env file
+
+nodes:
+  hr:
+    host: "127.0.0.1"
+    port: 8001
+    auth_token: "${HR_NODE_TOKEN}"
+    department: "hr"
+    enabled: false
+    timeout: 5.0
+    retry_attempts: 2
+  
+  finance:
+    host: "127.0.0.1"
+    port: 8002
+    auth_token: "${FINANCE_NODE_TOKEN}"
+    department: "finance"
+    enabled: false
+    timeout: 5.0
+    retry_attempts: 2
+
+  legal:
+    host: "127.0.0.1"
+    port: 8003
+    auth_token: "${LEGAL_NODE_TOKEN}"
+    department: "legal"
+    enabled: false
+    timeout: 5.0
+    retry_attempts: 2
+
+  technical:
+    host: "127.0.0.1"
+    port: 8004
+    auth_token: "${TECHNICAL_NODE_TOKEN}"
+    department: "technical"
+    enabled: false
+    timeout: 5.0
+    retry_attempts: 2
+
+  operations:
+    host: "127.0.0.1"
+    port: 8005
+    auth_token: "${OPERATIONS_NODE_TOKEN}"
+    department: "operations"
+    enabled: false
+    timeout: 5.0
+    retry_attempts: 2
+
+  marketing:
+    host: "10.220.50.233"
+    port: 8006
+    auth_token: "${MARKETING_NODE_TOKEN}"
+    department: "marketing"
+    enabled: true
+    timeout: 5.0
+    retry_attempts: 2
+
+# Global settings
+global:
+  default_timeout: 5.0
+  default_retry_attempts: 2
+  health_check_interval: 15  # seconds
+
+# Cache settings
+cache:
+  backend: "sqlite"
+  path: "./cache/query_cache.db"
+  ttl_hours: 24
+  max_entries: 10000
+
+# Health monitoring
+health:
+  check_interval: 15
+  timeout: 3.0
+  failure_threshold: 3
+  recovery_threshold: 2
+
+# Optional: Auto-discovery via UDP broadcast
+discovery:
+  enabled: false
+  broadcast_port: 8002
+  heartbeat_interval: 30
+
+# Optional: mTLS configuration
+tls:
+  enabled: false
+  ca_cert: "./certs/ca.crt"
+  server_cert: "./certs/server.crt"
+  server_key: "./certs/server.key"

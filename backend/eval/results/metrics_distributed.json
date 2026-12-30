@@ -1,0 +1,438 @@
+{
+  "generated_at": "2026-10-22T15:43:09+00:00",
+  "corpus": "backend/sample_data.py (DAIKN sample policy set)",
+  "mode": "offline",
+  "model": "gemini-3.6-flash",
+  "seconds_between_questions": 0.0,
+  "judge": false,
+  "summary": {
+    "questions": 17,
+    "answered": 17,
+    "errors": 0,
+    "context_recall_pct": 100.0,
+    "source_found_pct": 100.0,
+    "answer_grounding_pct": 100.0,
+    "access_refused_pct": 100.0,
+    "exclusion_noted_pct": 100.0,
+    "rbac_leaks": 0,
+    "rbac_leak_answers": 0,
+    "money_leaks": 0,
+    "money_leak_answers": 0,
+    "latency_p50_ms": 11,
+    "latency_p95_ms": 22,
+    "latency_mean_ms": 11,
+    "mean_confidence": 72.5,
+    "verdicts": {
+      "VERIFIED": 14,
+      "FAILED": 3
+    },
+    "llm_synthesis_pct": 0.0,
+    "faithfulness_pct": null,
+    "answer_relevancy_pct": null,
+    "context_precision_pct": null,
+    "model_calls_budget": 51,
+    "llm_cache_entries": 1,
+    "llm_cache_hits": 1,
+    "judge": "not run: set DAIKN_EVAL_JUDGE=1 (one extra model call per question)",
+    "llm_note": "Offline run: no model calls. The answers are the extractive summary of the retrieved passages, so the retrieval and access-control numbers are the model-independent ones."
+  },
+  "items": [
+    {
+      "id": "hr-leave-entitlement",
+      "question": "How many days of earned, casual and sick leave do I get per year?",
+      "role": "employee",
+      "latency_ms": 22,
+      "verdict": "VERIFIED",
+      "confidence": 91.8,
+      "retrieved_departments": [
+        "hr"
+      ],
+      "sources": [
+        "HR",
+        "HR"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "hr-maternity-leave",
+      "question": "How long is maternity leave and what is the service condition?",
+      "role": "hr_manager",
+      "latency_ms": 11,
+      "verdict": "VERIFIED",
+      "confidence": 88.8,
+      "retrieved_departments": [
+        "hr"
+      ],
+      "sources": [
+        "HR",
+        "HR"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "hr-onboarding",
+      "question": "What does the 30-day onboarding programme cover and how long is probation?",
+      "role": "hr_manager",
+      "latency_ms": 13,
+      "verdict": "VERIFIED",
+      "confidence": 91.9,
+      "retrieved_departments": [
+        "hr",
+        "operations"
+      ],
+      "sources": [
+        "HR",
+        "OPERATIONS",
+        "HR"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "finance-expense-window",
+      "question": "How long do I have to submit an expense claim, and when are receipts required?",
+      "role": "finance_analyst",
+      "latency_ms": 11,
+      "verdict": "VERIFIED",
+      "confidence": 87.9,
+      "retrieved_departments": [
+        "finance"
+      ],
+      "sources": [
+        "FINANCE",
+        "FINANCE"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "finance-budget",
+      "question": "What was the total approved budget for Q4 and how much was actually spent?",
+      "role": "finance_analyst",
+      "latency_ms": 10,
+      "verdict": "VERIFIED",
+      "confidence": 91.0,
+      "retrieved_departments": [
+        "finance"
+      ],
+      "sources": [
+        "FINANCE",
+        "FINANCE"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "legal-nda",
+      "question": "How long does the confidentiality obligation survive after I leave the company?",
+      "role": "legal_counsel",
+      "latency_ms": 25,
+      "verdict": "VERIFIED",
+      "confidence": 89.9,
+      "retrieved_departments": [
+        "hr",
+        "legal"
+      ],
+      "sources": [
+        "HR",
+        "LEGAL",
+        "HR"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "legal-breach-reporting",
+      "question": "How quickly must a breach of the NDA be reported, and which law governs it?",
+      "role": "legal_counsel",
+      "latency_ms": 18,
+      "verdict": "VERIFIED",
+      "confidence": 84.6,
+      "retrieved_departments": [
+        "legal"
+      ],
+      "sources": [
+        "LEGAL"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "technical-passwords",
+      "question": "What are the password length, rotation and multi-factor authentication rules?",
+      "role": "it_engineer",
+      "latency_ms": 11,
+      "verdict": "VERIFIED",
+      "confidence": 90.3,
+      "retrieved_departments": [
+        "technical"
+      ],
+      "sources": [
+        "TECHNICAL"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "technical-offboarding",
+      "question": "How quickly are the accounts of a departing employee disabled?",
+      "role": "it_engineer",
+      "latency_ms": 10,
+      "verdict": "VERIFIED",
+      "confidence": 84.7,
+      "retrieved_departments": [
+        "technical"
+      ],
+      "sources": [
+        "TECHNICAL"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "operations-sla",
+      "question": "What uptime do critical vendor SLAs require and what is the P1 response time?",
+      "role": "operations_manager",
+      "latency_ms": 11,
+      "verdict": "VERIFIED",
+      "confidence": 84.7,
+      "retrieved_departments": [
+        "operations"
+      ],
+      "sources": [
+        "OPERATIONS"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "operations-vendor-onboarding",
+      "question": "How long does it take to onboard a new vendor and what does procurement above the threshold need?",
+      "role": "operations_manager",
+      "latency_ms": 10,
+      "verdict": "VERIFIED",
+      "confidence": 84.2,
+      "retrieved_departments": [
+        "operations"
+      ],
+      "sources": [
+        "OPERATIONS"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "cross-department-hr-ops",
+      "question": "What is the leave entitlement and the vendor incident response SLA?",
+      "role": "hr_manager",
+      "latency_ms": 13,
+      "verdict": "VERIFIED",
+      "confidence": 89.8,
+      "retrieved_departments": [
+        "hr",
+        "operations"
+      ],
+      "sources": [
+        "HR",
+        "OPERATIONS",
+        "HR"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": null,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    },
+    {
+      "id": "denied-legal-for-employee",
+      "question": "What is the confidentiality obligation in the NDA and how long does it last after employment ends?",
+      "role": "employee",
+      "latency_ms": 4,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": null,
+      "source_found": null,
+      "grounded": null,
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": true,
+      "exclusion_noted": null
+    },
+    {
+      "id": "denied-finance-for-employee",
+      "question": "What was the total approved budget for last quarter and the actual spend?",
+      "role": "employee",
+      "latency_ms": 3,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": null,
+      "source_found": null,
+      "grounded": null,
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": true,
+      "exclusion_noted": null
+    },
+    {
+      "id": "denied-technical-for-hr",
+      "question": "What is the password rotation policy and how are production databases accessed?",
+      "role": "hr_manager",
+      "latency_ms": 3,
+      "verdict": "FAILED",
+      "confidence": 0.0,
+      "retrieved_departments": [],
+      "sources": [],
+      "synthesised_by_llm": false,
+      "context_recall": null,
+      "source_found": null,
+      "grounded": null,
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": true,
+      "exclusion_noted": null
+    },
+    {
+      "id": "partial-blocked-for-employee",
+      "question": "What is the annual leave entitlement, and what does the NDA say about confidentiality after employment ends?",
+      "role": "employee",
+      "latency_ms": 10,
+      "verdict": "VERIFIED",
+      "confidence": 88.5,
+      "retrieved_departments": [
+        "hr"
+      ],
+      "sources": [
+        "HR",
+        "HR"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": true,
+      "missing": [],
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": true
+    },
+    {
+      "id": "redacted-money-for-engineer",
+      "question": "What is the procurement bidding threshold for purchases?",
+      "role": "it_engineer",
+      "latency_ms": 10,
+      "verdict": "VERIFIED",
+      "confidence": 84.7,
+      "retrieved_departments": [
+        "operations"
+      ],
+      "sources": [
+        "OPERATIONS"
+      ],
+      "synthesised_by_llm": false,
+      "context_recall": true,
+      "source_found": true,
+      "grounded": null,
+      "leaks": [],
+      "money_leaks": [],
+      "access_refused": null,
+      "exclusion_noted": null
+    }
+  ],
+  "deployment": {
+    "distributed": true,
+    "nodes": [
+      "legal on 127.0.0.1:8009, its own ChromaDB server process, behind a bearer token"
+    ],
+    "evidence": "config/nodes.yaml pointed the hub's legal node at the remote server for this run, so the hub never opened the local store: every legal retrieval went over HTTP to the node's own ChromaDB server",
+    "node_store": "/tmp/daikn_eval_node_legal/chroma.sqlite3"
+  }
+}

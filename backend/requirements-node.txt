@@ -1,0 +1,15 @@
+# Requirements for a departmental node.
+#
+# A node runs a ChromaDB server that holds one department's documents. The
+# hub talks to it over HTTP, so the node needs the server and the
+# authentication pieces — the hub does not.
+#
+#   python -m pip install -r requirements-node.txt
+#   python scripts/bootstrap_node.py --department legal --port 8003
+#
+# The opentelemetry package is what the Chroma Python server imports for
+# its instrumentation. Without it the server will not start.
+
+chromadb>=0.4.0
+sentence-transformers>=2.2.0     # all-MiniLM-L6-v2, the same embeddings as the hub
+opentelemetry-instrumentation-fastapi>=0.40b0
